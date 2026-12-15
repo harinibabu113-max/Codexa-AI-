@@ -1,0 +1,316 @@
+.chat-input-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composer-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.difficulty-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.difficulty-pill {
+  appearance: none;
+  padding: 4px 24px 4px 10px;
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.difficulty-pill:hover {
+  border-color: var(--border-accent-strong);
+  background: var(--accent-soft-hover);
+}
+
+.difficulty-pill option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.difficulty-chevron {
+  position: absolute;
+  right: 8px;
+  color: var(--accent-text);
+  pointer-events: none;
+}
+
+.composer-hint {
+  color: var(--text-faint);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.chat-input-container {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input-container:focus-within {
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.chat-input-container textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 140px;
+  resize: none;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 6px 0;
+}
+
+.attachment-file-input {
+  display: none;
+}
+
+.attachment-button {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: var(--bg-surface-alt);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.attachment-button:hover:not(:disabled) {
+  color: var(--accent-text);
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.attachment-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chat-input-container textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.attachment-area {
+  display: grid;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.attachment-chip {
+  max-width: min(100%, 320px);
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 9px;
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: var(--bg-surface-alt);
+  font-size: 11px;
+}
+
+.attachment-chip > svg {
+  flex: 0 0 auto;
+  color: var(--accent-text);
+}
+
+.attachment-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.attachment-details {
+  color: var(--text-faint);
+  font-size: 9px;
+}
+
+.attachment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-uploaded {
+  color: var(--success);
+}
+
+.status-error,
+.status-delete-error {
+  color: var(--danger);
+}
+
+.status-not-supported {
+  color: var(--text-muted);
+}
+
+.attachment-error-text {
+  color: var(--danger);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.attachment-progress {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border-subtle);
+}
+
+.attachment-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent-deep));
+  transition: width 0.15s ease;
+}
+
+.attachment-spinner {
+  animation: attachment-spin 0.9s linear infinite;
+}
+
+@keyframes attachment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.attachment-retry {
+  padding: 3px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  color: var(--accent-text);
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.attachment-retry:hover {
+  background: var(--accent-soft);
+}
+
+.attachment-remove {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.attachment-remove:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.attachment-remove:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.attachment-note,
+.attachment-error {
+  padding: 0 2px;
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.attachment-error {
+  padding: 0 6px;
+  color: var(--danger);
+}
+
+.input-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.send-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  color: var(--text-on-accent);
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent-deep));
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.send-button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.send-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .composer-hint {
+    display: none;
+  }
+
+  .attachment-chip {
+    max-width: min(100%, 280px);
+  }
+}
