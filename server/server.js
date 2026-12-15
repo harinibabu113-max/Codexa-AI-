@@ -524,7 +524,7 @@ async function retrieveRagContext(query, documentIds) {
 
   const responses = await Promise.all(
     documentIds.map(async (documentId) => {
-      const response = await fetch("http://127.0.0.1:8000/retrieve", {
+      const response = await fetch(`${(process.env.RAG_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "")}/retrieve`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1148,6 +1148,7 @@ ${code}
   }
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`Codexa AI backend running at http://localhost:${PORT}`);
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Codexa AI backend running on port ${PORT}`);
 });
